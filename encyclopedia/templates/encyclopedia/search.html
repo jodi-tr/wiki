@@ -1,0 +1,21 @@
+{% extends "encyclopedia/layout.html" %}
+
+
+{% block title %}
+Search
+{% endblock %}
+  
+{% block body %}
+    {% if query %}
+    <h1>Results For {{ query }}</h1>
+    {% if results %}
+    <ul>
+        {% for result in results %}
+        <li><a href="{% url 'encyclopedia:entry' result %}">{{result}}</a></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <h2>No Results Found For {{ query }}</h2>
+    {% endif %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+Edit {{title}} Enty :
+{% endblock %}
+
+{% block body %}
+
+<h1>{{title}}</h1>
+
+{% if error %}
+   {{error}}
+{% endif %}
+
+<form action="{% url 'encyclopedia:edit' title %}" method="post">
+{% csrf_token %}
+ {{form}}
+ <input type="submit" value="Save Changes">
+</form>
+
+
+{% endblock %}
