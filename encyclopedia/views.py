@@ -28,7 +28,7 @@ def entry(request,title):
     html_content = markdown2.markdown(content)
     return render(request , "encyclopedia/entry.html", {
         "title":title ,
-        "content":content
+        "content":html_content
     })
 
 def search(request):
